@@ -2,6 +2,12 @@
 
 All notable changes are documented here. Versions 1.0–1.3 were developed and manually tried with ACT before this repository was published.
 
+## [1.5] — 2026-12-11
+- Removed the AutoHotkey/PowerShell global hotkey helper and bridge.
+- Added a visible single-number keyboard input with focus restoration after field selection and entry.
+- Kept mouse input and other functions unchanged.
+- Keyboard input still requires ACT overlay focus; global shortcuts are no longer supported.
+
 ## [1.4] — 2026-12-11
 - Added optional global keyboard hotkeys via AutoHotkey v2 and localhost-only PowerShell bridge.
 - Added NumPad 1–9 and Alt+1–9 input while FFXIV is focused.
