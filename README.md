@@ -2,7 +2,7 @@
 
 A compact, **offline Mini Cactpot solver** for *Final Fantasy XIV*, designed to display inside **ACT OverlayPlugin**. No XIVLauncher, Dalamud, network connection or game-memory access required.
 
-> **Version:** 1.4 · **Language:** German UI · **License:** MIT  
+> **Version:** 1.5 · **Language:** German UI · **License:** MIT  
 > **Disclaimer:** Unofficial fan-made utility. Not affiliated with or endorsed by Square Enix. Use third-party tools at your own discretion and in accordance with the game's terms.
 
 ## Features
@@ -74,55 +74,17 @@ Ein **offlinefähiger Mini-Glückskaktor-Solver** für Final Fantasy XIV im ACT 
 
 Die Berechnung optimiert den **erwarteten MGP-Gewinn**; ein bestimmter Gewinn ist nicht garantiert.
 
-## Global keyboard shortcuts (v1.4, optional)
+## Tastatureingabe ohne Zusatzprogramme (v1.5)
 
-You can enter numbers **while FFXIV has keyboard focus** using the included Windows hotkey helper. This is separate from the HTML overlay: an HTML page on its own cannot read keystrokes while another window is active.
+Klicke ein Feld auf dem Solver an und tippe die Zahl über die Tastatur ein. Verwende dafür das sichtbare Eingabefeld **Tastatur-Eingabe**; nach einer Zahl versucht der Solver, dieses Eingabefeld wieder zu fokussieren. Die Tasten der normalen Zahlenreihe und des Nummernblocks werden unterstützt, **wenn das ACT-Overlay den Tastaturfokus erhält**.
 
-### Setup on Windows
+**Wichtig:** Das Overlay muss dazu den Tastaturfokus von Windows erhalten können. In ACT die Option **Don't accept focus for this overlay** (falls vorhanden) deaktivieren und **Clickthrough** ausschalten. Wenn das Overlay trotzdem nicht fokussierbar ist, verhindert dies ACT/Windows; die HTML-Datei kann das nicht erzwingen. In diesem Fall funktioniert die Zahleneingabe weiterhin über die anklickbaren Ziffern-Schaltflächen.
 
-1. Install **[AutoHotkey v2](https://www.autohotkey.com/)** (v1 is not supported).
-2. Download this repository via **Code → Download ZIP** and extract it, e.g. to `C:\ACT\Overlays\Cactpot\`.
-3. Configure ACT OverlayPlugin to load the **updated** `Mini-Glueckskaktor.html` from that folder; reload the overlay.
-4. Keep `Hotkeys\MiniCactpotHotkeys.ahk` **and** `Hotkeys\MiniCactpotBridge.ps1` in the same `Hotkeys` folder.
-5. Double-click `Hotkeys\MiniCactpotHotkeys.ahk`. It starts the local PowerShell bridge in the background. No admin permissions needed.
-6. In the overlay, the footer should display **Hotkeys: verbunden**. Open FFXIV in the foreground and try a shortcut.
+Die frühere globale AutoHotkey/PowerShell-Hotkey-Lösung (v1.4) wurde in v1.5 vollständig entfernt. Kein weiteres Programm erforderlich. Ohne Zusatzprogramme kann der Solver allerdings **keine Tastatureingaben empfangen, während FF14 den Fokus hat**.
 
-The helper uses **only** `127.0.0.1:18764`; it does not connect to the internet, inspect FFXIV memory, or inject into the game process. Windows firewall/security software may need to allow the local connection. **The keyboard helper must be running for the shortcuts to work.**
+### English
 
-| Shortcut (FFXIV active) | Effect |
-| --- | --- |
-| **NumPad 1–9** (NumLock on) | Enter a number |
-| **Alt+1–9** (top row) | Enter a number |
-| **Alt+0** | Reset |
-| **Alt+Z** | Undo |
-| **Alt+M** | Minimize / restore (not after full close) |
-| **Ctrl+Alt+K** | Enable / disable solver hotkeys |
-
-NumPad and Alt+number work **at the same time**. When the game isn't the active window, these hotkeys do nothing and do not intercept typing. When hotkeys are enabled *and FFXIV is active*, they replace the corresponding game's keybinds. Disable them with **Ctrl+Alt+K** when needed. The mouse UI still works unchanged.
-
-Hotkeys modify only the **currently selected tile**. The first revealed tile must still be selected in the overlay with the mouse (or you can use the initially selected top-left tile when applicable); subsequent recommended tiles are selected automatically. This keyboard feature does not read the game board.
-
-### Troubleshooting
-
-- If the overlay says **Hotkeys: nicht verbunden**, ensure `.ahk` and `.ps1` are in the same folder and run the `.ahk` file. Check whether port 18764 is used by another program.
-- If the overlay has no new status text, you are still loading an older HTML file. Replace it and use **Reload Overlay**.
-- If the hotkeys do nothing, make sure FFXIV is the active window, **NumLock** is enabled for NumPad, and press **Ctrl+Alt+K** to re-enable them if needed.
-- If the helper cannot read keys while FFXIV runs as administrator, launch AutoHotkey with matching permissions *only if necessary*. Generally run both without elevation.
-- To stop the helper, right-click its green AutoHotkey tray icon and choose **Exit**.
-- If an antivirus blocks the PowerShell helper, do not disable your security protection globally. You can continue using the HTML solver with the mouse or normal focused typing.
-- **Close (`✕`)** intentionally hides the whole UI; to use it again, click **Reload Overlay** in ACT. Hotkeys won't unhide a fully closed UI.
-
-### Deutsch: Globale Tastatureingabe
-
-**Voraussetzung:** AutoHotkey **v2** installieren, das GitHub-Repository als ZIP herunterladen und entpacken. In ACT die neue `Mini-Glueckskaktor.html` laden; `Hotkeys\MiniCactpotHotkeys.ahk` starten. Die PowerShell-Datei muss daneben liegen.
-
-- **NumPad 1–9** oder **Alt+1–9:** Zahl eingeben, auch wenn FF14 den Fokus hat.
-- **Alt+0:** Reset, **Alt+Z:** Rückgängig, **Alt+M:** minimieren/wiederherstellen.
-- **Strg+Alt+K:** Hotkeys aktivieren/deaktivieren.
-- Die Tastenkombinationen gelten nur, wenn FF14 im Vordergrund ist. Solange sie aktiv sind, können sie mit FF14-Tastenbelegungen kollidieren.
-- Im Overlay zeigt **Hotkeys: verbunden** eine funktionierende lokale Verbindung an. Es gibt keine automatische Spielerkennung oder Bilderkennung.
-
-**Hinweis:** Das zuerst sichtbare Feld musst du weiterhin per Maus im Overlay auswählen, sofern es nicht links oben liegt. Die späteren empfohlenen Felder werden automatisch ausgewählt.
+Click a solver tile and type the revealed number. A visible **Tastatur-Eingabe** field accepts number keys while the overlay has keyboard focus. ACT/Windows must permit the overlay to receive focus: disable **Clickthrough** and **Don't accept focus for this overlay** (if present). The original mouse-based number buttons still work. No additional application is needed.
 
 ## Development
 
