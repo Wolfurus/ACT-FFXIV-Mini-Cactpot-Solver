@@ -2,6 +2,12 @@
 
 All notable changes are documented here. Versions 1.0–1.3 were developed and manually tried with ACT before this repository was published.
 
+## [1.4] — 2026-12-11
+- Added optional global keyboard hotkeys via AutoHotkey v2 and localhost-only PowerShell bridge.
+- Added NumPad 1–9 and Alt+1–9 input while FFXIV is focused.
+- Added Alt+0 Reset, Alt+Z Undo, Alt+M Minimize, Ctrl+Alt+K hotkey toggle.
+- Added live bridge connection status in the overlay; retained existing mouse workflow.
+
 ## [1.3] — 2026-12-09
 - Fixed ACT freeze on attempted close by removing blocked `window.close()` calls.
 - `✕` now hides the UI only; **Reload Overlay** restores it.
